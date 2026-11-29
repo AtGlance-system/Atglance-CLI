@@ -89,6 +89,8 @@ Step by step: [docs/WORKFLOWS.md](docs/WORKFLOWS.md).
 | [Troubleshooting](docs/TROUBLESHOOTING.md) | What `atglance check` says and how to fix it, common errors |
 | [Changelog](CHANGELOG.md) | What changed in each release |
 
+The same guides are in the **[wiki](https://github.com/AtGlance-system/Atglance-CLI/wiki)**, with a [Releases](https://github.com/AtGlance-system/Atglance-CLI/wiki/Releases) page of every package and its SHA-256.
+
 The full manual is installed with the package: `man atglance`. Online: [atglance.live/cli](https://atglance.live/cli)
 and the [CLI reference](https://atglance.live/docs/cli). Console wiki:
 [github.com/AtGlance-system/atGlance/wiki](https://github.com/AtGlance-system/atGlance/wiki).
