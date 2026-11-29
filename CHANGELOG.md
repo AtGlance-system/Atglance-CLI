@@ -14,6 +14,12 @@ type is sent to the console with every backup (console 2.3 and later can filter 
 Upgrade: scripts that read the 2.1 `TYPE` column should use `-o json` (field `category`) or `--type`.
 Packages: [packages/2.2.0](packages/2.2.0).
 
+## 2.1.0
+
+Added the service type: a `TYPE` column (system or application) in one table. 2.2.0 replaced it with separate
+sections and `--type`. Only the ARM Debian packages (arm64, armhf) are published:
+[packages/2.1.0](packages/2.1.0).
+
 ## 2.0.0
 
 Rewrite in Go. One static binary with no dependencies, for any Linux with systemd. Replaces the 1.x Python

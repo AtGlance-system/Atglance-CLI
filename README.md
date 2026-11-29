@@ -98,6 +98,7 @@ and the [CLI reference](https://atglance.live/docs/cli). Console wiki:
 | Version | Packages | Needs |
 |---|---|---|
 | [2.2.0](packages/2.2.0) (current, 2026-11-10) | `.deb` amd64, arm64, armhf; `.rpm` x86_64, aarch64; `.tar.gz` amd64, arm64, armhf | Linux with systemd 230+ |
+| [2.1.0](packages/2.1.0) | `.deb` arm64, armhf only | Linux with systemd 230+ |
 | [2.0.0](packages/2.0.0) | the same set as 2.2.0 | Linux with systemd 230+ |
 | [1.2](packages/1.2) (legacy) | one `.deb` for all architectures | Debian or Ubuntu with Python 3.8+ |
 

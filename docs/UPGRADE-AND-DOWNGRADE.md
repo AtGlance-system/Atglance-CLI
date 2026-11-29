@@ -57,6 +57,17 @@ is in [COMMANDS.md](COMMANDS.md#old-1x-flags).
 To go back, install the older package over 2.2.0. The package manager needs a flag to accept a lower
 version. `/etc/atglance` and `/var/lib/atglance` are kept, so a later upgrade continues where you stopped.
 
+### To 2.1.0 (ARM only)
+
+Only `atglance_2.1.0_arm64.deb` and `atglance_2.1.0_armhf.deb` are published. On other systems go back to 2.0.0.
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/AtGlance-system/Atglance-CLI/main/packages/2.1.0/atglance_2.1.0_arm64.deb
+sudo apt install -y --allow-downgrades ./atglance_2.1.0_arm64.deb && atglance version
+```
+
+2.1.0 shows the service type in one `TYPE` column, without the sections and `--type` of 2.2.0.
+
 ### To 2.0.0
 
 The host keeps its login, system id and key, service account key, queue and schedule.
