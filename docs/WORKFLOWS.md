@@ -171,12 +171,41 @@ sudo atglance security lockouts
 
 ## Live monitoring with the agent
 
-From CLI 3.0, install the agent so the server shows live in the console's Agent Monitoring:
+From CLI 3.0, with Management Console 3.0 and Agent Monitoring turned on, install the agent so the server shows
+live in the console's Agent Monitoring. The host must be logged in and registered (above).
 
 ```bash
 sudo atglance agent install
 sudo atglance agent start
-sudo atglance agent status
+sudo atglance agent status          # Service: running, Connection: connected, and each collector
 ```
 
-Full steps for Linux, Windows Server and macOS: [CLI agent](AGENT.md).
+When a collector misbehaves, restart the collectors without restarting the agent (3.1.0):
+
+```bash
+sudo atglance agent monitoring restart                          # every collector
+sudo atglance agent monitoring restart --collector disk         # one collector
+sudo atglance agent monitoring restart --services application   # the service collector; reads the service lists again
+```
+
+To stop alerts from a server during maintenance, turn its **Monitoring** switch off in the console: the agent
+stays connected and sends nothing until it is turned on again.
+
+Full steps for Linux, Windows and macOS: [CLI agent](AGENT.md).
+
+## Use atglance on Windows
+
+Install from the ZIP ([Install: Windows](INSTALL.md#windows)), then run the same commands without `sudo` in an
+elevated PowerShell:
+
+```powershell
+atglance status                              # Windows services, application and system sections
+atglance service W32Time                     # key or display name ("Windows Time")
+atglance login --server http://<console>:8002
+atglance system register --service-account
+atglance config backup --all                 # each service's configuration as <service>.winsvc.conf
+atglance schedule enable                     # Task Scheduler: \AtGlance\check and \AtGlance\sync
+atglance agent install; atglance agent start
+```
+
+Settings, state and logs are in `C:\ProgramData\AtGlance` (readable only by SYSTEM and Administrators).
