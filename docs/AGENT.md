@@ -7,7 +7,7 @@ the state of system and application services, events and alerts. No inbound port
 It runs on Linux (systemd), Windows Server (service `AtGlanceAgent`) and macOS (launchd). It starts at boot and
 reconnects by itself after a network or console restart.
 
-> Agent Monitoring needs **Management Console 3.0** or later (images `atglance/ce-atglance-*:3.0.0`) and a licence
+> Agent Monitoring needs **Management Console 3.0.0** or later (images `atglance/ce-atglance-*:3.0.0`) and a licence
 > that includes **Agent Monitoring** (Premium Features, or a custom licence). Console 2.x does not include it.
 >
 > The agent is in CLI **3.0 and later**. The current release is **3.1.0**: [packages/3.1.0](../packages/3.1.0)
@@ -182,7 +182,7 @@ Going back to 2.x: remove the agent first ([downgrade to 2.2.0](UPGRADE-AND-DOWN
 ## Servers without a public IP
 
 Servers do not need a public IP: the agent connects out. If a server cannot reach the console's address at all
-(for example private VMs behind a bastion), use the console's **Reverse tunnel** (Remote Tunnel, console 3.0).
+(for example private VMs behind a bastion), use the console's **Reverse tunnel** (Remote Tunnel, console 3.0.0).
 The console then answers on the server's `127.0.0.1:8002`, and you log in with:
 
 ```bash

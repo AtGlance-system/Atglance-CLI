@@ -74,6 +74,11 @@ sudo atglance sync --scheduled      # run the nightly sync by hand
 A rejected service account key is named by its last four characters (`service account key atgsa-****abcd`).
 Replace it with `sudo atglance system service-account set`.
 
+A service account key that is valid but refused for this server usually means the server is in no workspace or in
+a workspace the service account does not have. `sudo atglance system status` shows the workspace. Management
+Console 3.0.0 moves a server without a workspace to the service account's only workspace by itself; otherwise
+move the server in the console, then run `sudo atglance system service-account set` again.
+
 ## Agent
 
 See [CLI agent troubleshooting](AGENT.md#troubleshooting).

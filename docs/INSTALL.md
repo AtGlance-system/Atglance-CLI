@@ -185,7 +185,7 @@ sudo atglance system register                              # register the host
 sudo atglance config backup --all && sudo atglance check   # back up every running service, check the connection
 ```
 
-With Management Console 3.0 and Agent Monitoring, add the agent: `sudo atglance agent install && sudo atglance
+With Management Console 3.0.0 and Agent Monitoring, add the agent: `sudo atglance agent install && sudo atglance
 agent start` ([AGENT.md](AGENT.md)).
 
 No console yet? [Install the Management Console](https://github.com/AtGlance-system/atGlance) first.
@@ -200,7 +200,7 @@ Every step: [WORKFLOWS.md](WORKFLOWS.md).
 - The host must reach your Management Console, usually the CLI gateway on port **8002**. The agent connects out
   to the console; no inbound port is opened.
 - Console 2.0+ has API v1. Service accounts, key checks and scheduled runs need console 2.1.2. The agent needs
-  Management Console 3.0.
+  Management Console 3.0.0.
 
 ## Remove the CLI
 

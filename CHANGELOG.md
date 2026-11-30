@@ -4,7 +4,7 @@
 
 The first 3.x release in this repository. It includes everything from 3.0.0 (below): the **agent** for the
 console's Agent Monitoring and builds for **Windows** and **macOS**. The agent works with **Management Console
-3.0** (images `atglance/ce-atglance-*:3.0.0`). Everything else works with your current console as in 2.2.
+3.0.0** (images `atglance/ce-atglance-*:3.0.0`). Everything else works with your current console as in 2.2.
 Packages: [packages/3.1.0](packages/3.1.0) ([linux](packages/3.1.0/linux), [windows](packages/3.1.0/windows),
 [mac](packages/3.1.0/mac)).
 

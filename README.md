@@ -108,7 +108,7 @@ elevated PowerShell.
 
 ## Live monitoring with the agent
 
-With **Management Console 3.0** and Agent Monitoring turned on, install the agent on the registered server:
+With **Management Console 3.0.0** and Agent Monitoring turned on, install the agent on the registered server:
 
 ```bash
 sudo atglance agent install       # systemd, Windows service or launchd, starts at boot
@@ -166,7 +166,7 @@ and the [CLI reference](https://atglance.live/docs/cli). Console wiki:
 
 | Version | Packages | Needs |
 |---|---|---|
-| [3.1.0](packages/3.1.0) (current, 2026-11-30) | [linux](packages/3.1.0/linux): `.deb` amd64, arm64, armhf; `.rpm` x86_64, aarch64, armv7hl; `.tar.gz` amd64, arm64, arm. [windows](packages/3.1.0/windows): `.zip` amd64, arm64. [mac](packages/3.1.0/mac): `.tar.gz` amd64, arm64 | Linux with systemd 230+ (32-bit ARM: ARMv7+); Windows Server 2019+ or Windows 10/11; macOS 13+ |
+| [3.1.0](packages/3.1.0) (current, 2026-11-30) | [linux](packages/3.1.0/linux): `.deb` amd64, arm64, armhf; `.rpm` x86_64, aarch64, armv7hl; `.tar.gz` amd64, arm64, arm. [windows](packages/3.1.0/windows): `.zip` amd64, arm64. [mac](packages/3.1.0/mac): `.tar.gz` amd64, arm64 | Linux with systemd 230+ (also ARMv6); Windows Server 2019+ or Windows 10/11; macOS 13+ |
 | [2.2.0](packages/2.2.0) | `.deb` amd64, arm64, armhf; `.rpm` x86_64, aarch64; `.tar.gz` amd64, arm64, armhf | Linux with systemd 230+ (also ARMv6) |
 | [2.1.0](packages/2.1.0) | `.deb` arm64, armhf only | Linux with systemd 230+ |
 | [2.0.0](packages/2.0.0) | the same set as 2.2.0 | Linux with systemd 230+ |
@@ -178,14 +178,14 @@ release:
 
 ## Requirements
 
-- **Linux** with systemd 230 or newer (kernel 3.2+), on x86_64, aarch64 or ARMv7. No Python or other packages.
+- **Linux** with systemd 230 or newer (kernel 3.2+), on x86_64, aarch64 or 32-bit ARM (ARMv6 and ARMv7). No Python or other packages.
 - **Windows** Server 2019 or later, or Windows 10/11, on amd64 or arm64.
 - **macOS** 13 or later, Intel or Apple silicon: the agent and the console commands.
 - Root or sudo (on Windows an elevated prompt) for the console and agent commands. `status`, `service`,
   `export` and `watch` run without root.
 - For the console commands: a Management Console reachable from the host, usually on the CLI gateway port
   **8002**. Console 2.0+ has API v1. Service accounts, key checks and scheduled runs need console 2.1.2.
-- For the agent: **Management Console 3.0** (images `atglance/ce-atglance-*:3.0.0`) with Agent Monitoring and a
+- For the agent: **Management Console 3.0.0** (images `atglance/ce-atglance-*:3.0.0`) with Agent Monitoring and a
   licence that includes it. A 2.x settings file works unchanged.
 - FreeBSD is not supported.
 

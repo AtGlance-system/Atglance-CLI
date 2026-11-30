@@ -135,6 +135,11 @@ Turn the schedule off with `sudo atglance schedule disable`. Logs: `journalctl -
 When a key nears its expiry (15 days or fewer), `check` warns and the daily run asks the console to send an
 expiry notice. Replace a service account key with `sudo atglance system service-account set`.
 
+A service account works in a workspace, so the server must be in one: register with `--workspace ID`, and check
+with `sudo atglance system status` (`Workspace:` must not be `none`). If a registered server has no workspace and
+the service account has exactly one, Management Console 3.0.0 moves the server to that workspace when the key is
+set. If the account has several workspaces, move the server to the right one in the console first.
+
 ## Switch to another console or key
 
 ```bash
@@ -171,7 +176,7 @@ sudo atglance security lockouts
 
 ## Live monitoring with the agent
 
-From CLI 3.0, with Management Console 3.0 and Agent Monitoring turned on, install the agent so the server shows
+From CLI 3.0, with Management Console 3.0.0 and Agent Monitoring turned on, install the agent so the server shows
 live in the console's Agent Monitoring. The host must be logged in and registered (above).
 
 ```bash

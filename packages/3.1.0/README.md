@@ -21,13 +21,13 @@ packages/3.1.0/
 |---|---|---|---|
 | [`atglance_3.1.0_amd64.deb`](linux/atglance_3.1.0_amd64.deb) | Debian package: Debian, Ubuntu, Linux Mint, Pop!_OS | x86_64 | `6a445f20691340d9d6f0a2d82c339b7dd23efefa27c471b84ba7accce1f6841b` |
 | [`atglance_3.1.0_arm64.deb`](linux/atglance_3.1.0_arm64.deb) | Debian package: Debian, Ubuntu, Raspberry Pi OS 64-bit | aarch64 | `ba5837d2968d75a45c9d256eebf9f55a48e973f5b9c0c4038889620d9038a988` |
-| [`atglance_3.1.0_armhf.deb`](linux/atglance_3.1.0_armhf.deb) | Debian package: Raspberry Pi OS 32-bit, Debian/Ubuntu armhf | armv7l | `463c74f0386780afb700f719c33bf4acc25e47161176421dde6105f2cefa2d45` |
+| [`atglance_3.1.0_armhf.deb`](linux/atglance_3.1.0_armhf.deb) | Debian package: Raspberry Pi OS 32-bit, Debian/Ubuntu armhf | armv6l, armv7l | `463c74f0386780afb700f719c33bf4acc25e47161176421dde6105f2cefa2d45` |
 | [`atglance-3.1.0-1.x86_64.rpm`](linux/atglance-3.1.0-1.x86_64.rpm) | RPM package: RHEL, Rocky, AlmaLinux, CentOS Stream, Fedora, Amazon Linux 2023, openSUSE | x86_64 | `72ab35234619006d237f03fd95afd4da2e1246d36aa0c9ae6567f7b2302b1882` |
 | [`atglance-3.1.0-1.aarch64.rpm`](linux/atglance-3.1.0-1.aarch64.rpm) | RPM package, 64-bit ARM | aarch64 | `3e2c6da7db47bb45fcf8251ba4d7471245f93c0f64ff45313f6f8c770e261f5f` |
 | [`atglance-3.1.0-1.armv7hl.rpm`](linux/atglance-3.1.0-1.armv7hl.rpm) | RPM package, 32-bit ARM (new in 3.1.0) | armv7l | `6c5f0e6345f3cf6cebe888f67ac23299602ba05a28dc5c847359b044b85db09a` |
 | [`atglance_3.1.0_linux_amd64.tar.gz`](linux/atglance_3.1.0_linux_amd64.tar.gz) | Binary archive for any other Linux with systemd | x86_64 | `afec300a7310fc21188c6844d94d55c7d8a3b61e061cb06e39181f2b2c6db986` |
 | [`atglance_3.1.0_linux_arm64.tar.gz`](linux/atglance_3.1.0_linux_arm64.tar.gz) | Binary archive, 64-bit ARM | aarch64 | `53bd506aabefcbdf3e2f297cbf3f82358053ef5da71c0f1548efb03a933a536c` |
-| [`atglance_3.1.0_linux_arm.tar.gz`](linux/atglance_3.1.0_linux_arm.tar.gz) | Binary archive, 32-bit ARM (was `_linux_armhf` up to 2.2.0) | armv7l | `c33f00c460276b59b773d6167dcff7487b06e1a77189baee13321c7f379a3228` |
+| [`atglance_3.1.0_linux_arm.tar.gz`](linux/atglance_3.1.0_linux_arm.tar.gz) | Binary archive, 32-bit ARM (was `_linux_armhf` up to 2.2.0) | armv6l, armv7l | `c33f00c460276b59b773d6167dcff7487b06e1a77189baee13321c7f379a3228` |
 
 The `.deb` and `.rpm` install `/usr/bin/atglance`, the man page (`man atglance`), bash completion and the
 licence. They add no service and no cron job: the agent service is added only by `atglance agent install`, the
@@ -76,7 +76,7 @@ The archive holds one folder (`atglance_3.1.0_darwin_<arch>/`) with `atglance`, 
 |---|---|---|---|
 | Debian, Ubuntu, Mint, Pop!_OS, WSL Ubuntu | `dpkg --print-architecture` | `amd64` | `linux/atglance_3.1.0_amd64.deb` |
 | | | `arm64` | `linux/atglance_3.1.0_arm64.deb` |
-| Raspberry Pi OS 32-bit (Pi 2 and newer) | | `armhf` (and `uname -m` = `armv7l`) | `linux/atglance_3.1.0_armhf.deb` |
+| Raspberry Pi OS 32-bit (all models, incl. Pi 1 and Zero) | | `armhf` | `linux/atglance_3.1.0_armhf.deb` |
 | RHEL 8/9, Rocky, AlmaLinux, CentOS Stream, Fedora, Amazon Linux 2023, openSUSE | `uname -m` | `x86_64` | `linux/atglance-3.1.0-1.x86_64.rpm` |
 | | | `aarch64` | `linux/atglance-3.1.0-1.aarch64.rpm` |
 | | | `armv7l` | `linux/atglance-3.1.0-1.armv7hl.rpm` |
@@ -230,7 +230,7 @@ uninstall.
 | | Linux | Windows | macOS |
 |---|---|---|---|
 | System | systemd 230 or newer (kernel 3.2+); agent tested on Ubuntu 22.04+, Debian 12, RHEL/Rocky/Alma 9 | Windows Server 2019 or later, Windows 10/11 | macOS 13 or later |
-| CPU | x86_64, aarch64, armv7l | amd64, arm64 | Intel, Apple silicon |
+| CPU | x86_64, aarch64, armv7l, armv6l | amd64, arm64 | Intel, Apple silicon |
 | Rights | sudo for console and agent commands; `status`, `service`, `export`, `watch` without | elevated PowerShell for console and agent commands | sudo for console and agent commands |
 | Health commands | systemd services | Service Control Manager services | not available (use the agent) |
 | Config backups | unit files | service configuration (`.winsvc.conf`) | not available |
@@ -247,7 +247,7 @@ No Python and no other packages. The agent opens no port: it connects out to the
 | `login`, `system register` and the other system commands | any console; API v1 from console 2.0 |
 | Config backups, `sync`, security log | console 2.0 or later (API v1) |
 | Service accounts, key checks, daily schedule | console 2.1.2 or later |
-| **Agent** (Agent Monitoring) | **Management Console 3.0** (images `atglance/ce-atglance-*:3.0.0`) with the Agent Monitoring overlay and a licence that includes Agent Monitoring |
+| **Agent** (Agent Monitoring) | **Management Console 3.0.0** (images `atglance/ce-atglance-*:3.0.0`) with the Agent Monitoring overlay and a licence that includes Agent Monitoring |
 
 Login, registration, config backup and restore and sync use the same API as 2.2, so 3.1.0 works with your
 current console for everything except the agent. A 2.x settings file works unchanged.
