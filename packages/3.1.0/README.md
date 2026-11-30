@@ -19,15 +19,15 @@ packages/3.1.0/
 
 | File | What it is | CPU | SHA-256 |
 |---|---|---|---|
-| [`atglance_3.1.0_amd64.deb`](linux/atglance_3.1.0_amd64.deb) | Debian package: Debian, Ubuntu, Linux Mint, Pop!_OS | x86_64 | `574e457bf82804b931d762c4aa694f0806681a9d59874972cba959d121d89728` |
-| [`atglance_3.1.0_arm64.deb`](linux/atglance_3.1.0_arm64.deb) | Debian package: Debian, Ubuntu, Raspberry Pi OS 64-bit | aarch64 | `1057fcd4aeb8104afe0e649a19a216447576dff05a18de9b0ad952f434f78515` |
-| [`atglance_3.1.0_armhf.deb`](linux/atglance_3.1.0_armhf.deb) | Debian package: Raspberry Pi OS 32-bit, Debian/Ubuntu armhf | armv7l | `666ae71b92fb1da69045aa38a4e01be12b535f9b19a2c5f2bf7c494fdd5f9668` |
-| [`atglance-3.1.0-1.x86_64.rpm`](linux/atglance-3.1.0-1.x86_64.rpm) | RPM package: RHEL, Rocky, AlmaLinux, CentOS Stream, Fedora, Amazon Linux 2023, openSUSE | x86_64 | `c82d343a5dc27b89737ee2025e56cf5356442fec5cc82e8233cc504f232c9ecf` |
-| [`atglance-3.1.0-1.aarch64.rpm`](linux/atglance-3.1.0-1.aarch64.rpm) | RPM package, 64-bit ARM | aarch64 | `d4d4e6e883f1cf802b9d113cd9676278e7c54a8d8b6f3737064e6e12a057a1b9` |
-| [`atglance-3.1.0-1.armv7hl.rpm`](linux/atglance-3.1.0-1.armv7hl.rpm) | RPM package, 32-bit ARM (new in 3.1.0) | armv7l | `bcbf1105d16622ed3cb7e67abee176dea7e292699bac621b0e049a5a43412ee4` |
-| [`atglance_3.1.0_linux_amd64.tar.gz`](linux/atglance_3.1.0_linux_amd64.tar.gz) | Binary archive for any other Linux with systemd | x86_64 | `bb6b0a71576b42c08e0b56af0a8516df5be04f6d818c8f3af8e114c76fb51111` |
-| [`atglance_3.1.0_linux_arm64.tar.gz`](linux/atglance_3.1.0_linux_arm64.tar.gz) | Binary archive, 64-bit ARM | aarch64 | `a39ba792c7ac6b15dc874756fab1a28db211ca8a47b290a92e3f4d07c5330af8` |
-| [`atglance_3.1.0_linux_arm.tar.gz`](linux/atglance_3.1.0_linux_arm.tar.gz) | Binary archive, 32-bit ARM (was `_linux_armhf` up to 2.2.0) | armv7l | `198c79ce0d993864b964cf4840c462f56ad888045eaca8f43137a3fba3cf7f12` |
+| [`atglance_3.1.0_amd64.deb`](linux/atglance_3.1.0_amd64.deb) | Debian package: Debian, Ubuntu, Linux Mint, Pop!_OS | x86_64 | `6a445f20691340d9d6f0a2d82c339b7dd23efefa27c471b84ba7accce1f6841b` |
+| [`atglance_3.1.0_arm64.deb`](linux/atglance_3.1.0_arm64.deb) | Debian package: Debian, Ubuntu, Raspberry Pi OS 64-bit | aarch64 | `ba5837d2968d75a45c9d256eebf9f55a48e973f5b9c0c4038889620d9038a988` |
+| [`atglance_3.1.0_armhf.deb`](linux/atglance_3.1.0_armhf.deb) | Debian package: Raspberry Pi OS 32-bit, Debian/Ubuntu armhf | armv7l | `463c74f0386780afb700f719c33bf4acc25e47161176421dde6105f2cefa2d45` |
+| [`atglance-3.1.0-1.x86_64.rpm`](linux/atglance-3.1.0-1.x86_64.rpm) | RPM package: RHEL, Rocky, AlmaLinux, CentOS Stream, Fedora, Amazon Linux 2023, openSUSE | x86_64 | `72ab35234619006d237f03fd95afd4da2e1246d36aa0c9ae6567f7b2302b1882` |
+| [`atglance-3.1.0-1.aarch64.rpm`](linux/atglance-3.1.0-1.aarch64.rpm) | RPM package, 64-bit ARM | aarch64 | `3e2c6da7db47bb45fcf8251ba4d7471245f93c0f64ff45313f6f8c770e261f5f` |
+| [`atglance-3.1.0-1.armv7hl.rpm`](linux/atglance-3.1.0-1.armv7hl.rpm) | RPM package, 32-bit ARM (new in 3.1.0) | armv7l | `6c5f0e6345f3cf6cebe888f67ac23299602ba05a28dc5c847359b044b85db09a` |
+| [`atglance_3.1.0_linux_amd64.tar.gz`](linux/atglance_3.1.0_linux_amd64.tar.gz) | Binary archive for any other Linux with systemd | x86_64 | `afec300a7310fc21188c6844d94d55c7d8a3b61e061cb06e39181f2b2c6db986` |
+| [`atglance_3.1.0_linux_arm64.tar.gz`](linux/atglance_3.1.0_linux_arm64.tar.gz) | Binary archive, 64-bit ARM | aarch64 | `53bd506aabefcbdf3e2f297cbf3f82358053ef5da71c0f1548efb03a933a536c` |
+| [`atglance_3.1.0_linux_arm.tar.gz`](linux/atglance_3.1.0_linux_arm.tar.gz) | Binary archive, 32-bit ARM (was `_linux_armhf` up to 2.2.0) | armv7l | `c33f00c460276b59b773d6167dcff7487b06e1a77189baee13321c7f379a3228` |
 
 The `.deb` and `.rpm` install `/usr/bin/atglance`, the man page (`man atglance`), bash completion and the
 licence. They add no service and no cron job: the agent service is added only by `atglance agent install`, the
@@ -36,17 +36,15 @@ daily schedule only by `atglance schedule enable`.
 The `.tar.gz` holds one folder (`atglance_3.1.0_linux_<arch>/`) with `atglance`, `atglance.1` (man page),
 `atglance.bash` (completion), `LICENSE` and `README.md`.
 
-> **32-bit ARM needs ARMv7 from 3.1.0.** The `armhf`, `armv7hl` and `linux_arm` builds of 3.1.0 run on
-> ARMv7 and newer (Raspberry Pi 2, 3, 4, 5 and Zero 2 W on a 32-bit OS). ARMv6 boards (`uname -m` shows
-> `armv6l`: Raspberry Pi 1, Zero, Zero W) are not supported by 3.1.0: keep them on
-> [2.2.0](../2.2.0).
+> **32-bit ARM:** the `armhf`, `armv7hl` and `linux_arm` builds run on ARMv6 and ARMv7 (`uname -m` shows
+> `armv6l` or `armv7l`): Raspberry Pi 1, Zero and Zero W, and Pi 2, 3, 4, 5 and Zero 2 W on a 32-bit OS.
 
 ### Windows ([windows/](windows))
 
 | File | What it is | CPU | SHA-256 |
 |---|---|---|---|
-| [`atglance_3.1.0_windows_amd64.zip`](windows/atglance_3.1.0_windows_amd64.zip) | ZIP for 64-bit Windows | x64 (amd64) | `8ba71d144eccaf5ef7a4e31ffdc1b72483364fac22f78850fafa703937fc9865` |
-| [`atglance_3.1.0_windows_arm64.zip`](windows/atglance_3.1.0_windows_arm64.zip) | ZIP for Windows on ARM | arm64 | `6213ee0bfceeba518d2bb0c3742652e4872674e11148150c8601ee56f1f5ee2e` |
+| [`atglance_3.1.0_windows_amd64.zip`](windows/atglance_3.1.0_windows_amd64.zip) | ZIP for 64-bit Windows | x64 (amd64) | `ffecfeea3970cc06571e875b29a44f9e4a77685f4a87cab1de557eba120633a5` |
+| [`atglance_3.1.0_windows_arm64.zip`](windows/atglance_3.1.0_windows_arm64.zip) | ZIP for Windows on ARM | arm64 | `dc2c19680ff6d00b1c98330a6d3e898be61c9f6a6dd18a43e2eeea3ada30581e` |
 
 Each ZIP holds:
 
@@ -65,8 +63,8 @@ them. Check the SHA-256 first (below).
 
 | File | What it is | CPU | SHA-256 |
 |---|---|---|---|
-| [`atglance_3.1.0_darwin_amd64.tar.gz`](mac/atglance_3.1.0_darwin_amd64.tar.gz) | Binary archive for Intel Macs | x86_64 | `8435a34b7e454feac46509782c8dacf7e5ceb31d5ed9c9911f0a71d11a81987d` |
-| [`atglance_3.1.0_darwin_arm64.tar.gz`](mac/atglance_3.1.0_darwin_arm64.tar.gz) | Binary archive for Apple silicon (M1 and later) | arm64 | `564108e5284beca58349f65da2f4a8c1baa3c3fa994a78f44daf122d4fcb1f6d` |
+| [`atglance_3.1.0_darwin_amd64.tar.gz`](mac/atglance_3.1.0_darwin_amd64.tar.gz) | Binary archive for Intel Macs | x86_64 | `7ce0dbd36ec2e3dcd6e5ba9225e4c584a056bd6fdb7bc4edb5050c47a78558be` |
+| [`atglance_3.1.0_darwin_arm64.tar.gz`](mac/atglance_3.1.0_darwin_arm64.tar.gz) | Binary archive for Apple silicon (M1 and later) | arm64 | `0c69072be53ac10af021fdd3cad462a231e4bff82b00a7143f2fadcaead64782` |
 
 The archive holds one folder (`atglance_3.1.0_darwin_<arch>/`) with `atglance`, `atglance.1`, `atglance.bash`,
 `LICENSE` and `README.md`. The macOS binaries are **not signed and not notarized**: Gatekeeper may block them
@@ -84,8 +82,7 @@ The archive holds one folder (`atglance_3.1.0_darwin_<arch>/`) with `atglance`, 
 | | | `armv7l` | `linux/atglance-3.1.0-1.armv7hl.rpm` |
 | Any other Linux with systemd (Arch, Gentoo, NixOS, custom images) | `uname -m` | `x86_64` | `linux/atglance_3.1.0_linux_amd64.tar.gz` |
 | | | `aarch64` | `linux/atglance_3.1.0_linux_arm64.tar.gz` |
-| | | `armv7l` | `linux/atglance_3.1.0_linux_arm.tar.gz` |
-| Linux on ARMv6 (Pi 1, Zero, Zero W) | `uname -m` | `armv6l` | not supported by 3.1.0: [2.2.0](../2.2.0) |
+| | | `armv7l`, `armv6l` | `linux/atglance_3.1.0_linux_arm.tar.gz` |
 | Windows Server 2019 or later, Windows 10/11 | `$env:PROCESSOR_ARCHITECTURE` | `AMD64` | `windows/atglance_3.1.0_windows_amd64.zip` |
 | | | `ARM64` | `windows/atglance_3.1.0_windows_arm64.zip` |
 | macOS 13 or later | `uname -m` | `x86_64` | `mac/atglance_3.1.0_darwin_amd64.tar.gz` |

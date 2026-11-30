@@ -46,8 +46,8 @@ sudo install -m 0755 atglance_3.1.0_linux_amd64/atglance /usr/local/bin/atglance
 atglance version
 ```
 
-The 32-bit ARM builds of 3.1.0 need ARMv7 or newer. Raspberry Pi 1, Zero and Zero W (`armv6l`) stay on
-[2.2.0](packages/2.2.0).
+The 32-bit ARM builds (`armhf`, `armv7hl`, `linux_arm`) run on ARMv6 and ARMv7: Raspberry Pi 1, Zero and Zero W
+(`armv6l`) as well as Pi 2, 3, 4, 5 and Zero 2 W on a 32-bit OS.
 
 ### Windows
 

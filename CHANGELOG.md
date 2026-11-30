@@ -47,8 +47,8 @@ Packages: [packages/3.1.0](packages/3.1.0) ([linux](packages/3.1.0/linux), [wind
 - Install the 3.1.0 package over 1.x, 2.x or 3.0 as usual. Login, system id and key, service account key, queue
   and schedule are kept; a 2.x settings file works unchanged.
 - If the agent runs: `sudo atglance agent restart` after the upgrade (the Windows `install.ps1` does this itself).
-- **32-bit ARM needs ARMv7.** The `armhf`, `armv7hl` and `linux_arm` builds do not run on ARMv6 (Raspberry Pi 1,
-  Zero, Zero W). Keep those on [2.2.0](packages/2.2.0).
+- **32-bit ARM runs on ARMv6 and ARMv7**, as in 2.x: the `armhf`, `armv7hl` and `linux_arm` builds also run on
+  Raspberry Pi 1, Zero and Zero W.
 - The 32-bit ARM archive is now `atglance_3.1.0_linux_arm.tar.gz` (was `_linux_armhf.tar.gz`). The `.tar.gz`
   holds the man page as `atglance.1` (not gzipped) and the licence as `LICENSE`.
 - The macOS binaries are not signed or notarized: see [packages/3.1.0](packages/3.1.0/README.md#macos).

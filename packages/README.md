@@ -2,7 +2,7 @@
 
 | Version | Folder | Systems |
 |---|---|---|
-| 3.1.0 (current, 2026-11-30) | [3.1.0](3.1.0): [linux](3.1.0/linux), [windows](3.1.0/windows), [mac](3.1.0/mac) | Linux (amd64, arm64, armv7), Windows (amd64, arm64), macOS (Intel, Apple silicon) |
+| 3.1.0 (current, 2026-11-30) | [3.1.0](3.1.0): [linux](3.1.0/linux), [windows](3.1.0/windows), [mac](3.1.0/mac) | Linux (amd64, arm64, armhf incl. ARMv6), Windows (amd64, arm64), macOS (Intel, Apple silicon) |
 | 2.2.0 | [2.2.0](2.2.0) | Linux (amd64, arm64, armhf incl. ARMv6) |
 | 2.1.0 (ARM .deb only) | [2.1.0](2.1.0) | Linux (arm64, armhf) |
 | 2.0.0 | [2.0.0](2.0.0) | Linux (amd64, arm64, armhf) |

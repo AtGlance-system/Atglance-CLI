@@ -24,14 +24,13 @@ Find your CPU with `uname -m` on Linux and macOS, `dpkg --print-architecture` on
 |---|---|---|
 | Ubuntu 20.04+, Debian 11/12/13, Linux Mint, Pop!_OS, WSL Ubuntu (64-bit PC or server) | x86_64 | `linux/atglance_3.1.0_amd64.deb` |
 | Ubuntu / Debian on 64-bit ARM (AWS Graviton, Ampere, Raspberry Pi OS 64-bit) | aarch64 | `linux/atglance_3.1.0_arm64.deb` |
-| Raspberry Pi OS 32-bit on Pi 2, 3, 4, 5, Zero 2 W; Debian/Ubuntu armhf | armv7l | `linux/atglance_3.1.0_armhf.deb` |
+| Raspberry Pi OS 32-bit (Pi 1, Zero, Zero W, Pi 2, 3, 4, 5, Zero 2 W); Debian/Ubuntu armhf | armv6l, armv7l | `linux/atglance_3.1.0_armhf.deb` |
 | RHEL 8/9, Rocky, AlmaLinux, CentOS Stream, Fedora, Amazon Linux 2023, openSUSE (64-bit) | x86_64 | `linux/atglance-3.1.0-1.x86_64.rpm` |
 | RHEL / Rocky / Alma / Fedora / Amazon Linux on 64-bit ARM (Graviton, Ampere) | aarch64 | `linux/atglance-3.1.0-1.aarch64.rpm` |
 | RPM distribution on 32-bit ARM | armv7l | `linux/atglance-3.1.0-1.armv7hl.rpm` |
 | Other Linux with systemd (Arch, Gentoo, NixOS, custom images) | x86_64 | `linux/atglance_3.1.0_linux_amd64.tar.gz` |
 | Other Linux with systemd | aarch64 | `linux/atglance_3.1.0_linux_arm64.tar.gz` |
-| Other Linux with systemd | armv7l | `linux/atglance_3.1.0_linux_arm.tar.gz` |
-| Raspberry Pi 1, Zero, Zero W (32-bit ARMv6) | armv6l | not supported by 3.1.0: use [2.2.0](../packages/2.2.0) (`atglance_2.2.0_armhf.deb`) |
+| Other Linux with systemd | armv6l, armv7l | `linux/atglance_3.1.0_linux_arm.tar.gz` |
 | Alpine, Devuan (no systemd) | any | `.tar.gz`: installs, but the health commands need systemd |
 | Windows Server 2019+, Windows 10/11 | AMD64 | `windows/atglance_3.1.0_windows_amd64.zip` |
 | Windows on ARM | ARM64 | `windows/atglance_3.1.0_windows_arm64.zip` |
@@ -161,19 +160,19 @@ grep darwin_arm64 SHA256SUMS | shasum -a 256 -c
 
 | Package | SHA-256 |
 |---|---|
-| `linux/atglance_3.1.0_amd64.deb` | `574e457bf82804b931d762c4aa694f0806681a9d59874972cba959d121d89728` |
-| `linux/atglance_3.1.0_arm64.deb` | `1057fcd4aeb8104afe0e649a19a216447576dff05a18de9b0ad952f434f78515` |
-| `linux/atglance_3.1.0_armhf.deb` | `666ae71b92fb1da69045aa38a4e01be12b535f9b19a2c5f2bf7c494fdd5f9668` |
-| `linux/atglance-3.1.0-1.x86_64.rpm` | `c82d343a5dc27b89737ee2025e56cf5356442fec5cc82e8233cc504f232c9ecf` |
-| `linux/atglance-3.1.0-1.aarch64.rpm` | `d4d4e6e883f1cf802b9d113cd9676278e7c54a8d8b6f3737064e6e12a057a1b9` |
-| `linux/atglance-3.1.0-1.armv7hl.rpm` | `bcbf1105d16622ed3cb7e67abee176dea7e292699bac621b0e049a5a43412ee4` |
-| `linux/atglance_3.1.0_linux_amd64.tar.gz` | `bb6b0a71576b42c08e0b56af0a8516df5be04f6d818c8f3af8e114c76fb51111` |
-| `linux/atglance_3.1.0_linux_arm64.tar.gz` | `a39ba792c7ac6b15dc874756fab1a28db211ca8a47b290a92e3f4d07c5330af8` |
-| `linux/atglance_3.1.0_linux_arm.tar.gz` | `198c79ce0d993864b964cf4840c462f56ad888045eaca8f43137a3fba3cf7f12` |
-| `windows/atglance_3.1.0_windows_amd64.zip` | `8ba71d144eccaf5ef7a4e31ffdc1b72483364fac22f78850fafa703937fc9865` |
-| `windows/atglance_3.1.0_windows_arm64.zip` | `6213ee0bfceeba518d2bb0c3742652e4872674e11148150c8601ee56f1f5ee2e` |
-| `mac/atglance_3.1.0_darwin_amd64.tar.gz` | `8435a34b7e454feac46509782c8dacf7e5ceb31d5ed9c9911f0a71d11a81987d` |
-| `mac/atglance_3.1.0_darwin_arm64.tar.gz` | `564108e5284beca58349f65da2f4a8c1baa3c3fa994a78f44daf122d4fcb1f6d` |
+| `linux/atglance_3.1.0_amd64.deb` | `6a445f20691340d9d6f0a2d82c339b7dd23efefa27c471b84ba7accce1f6841b` |
+| `linux/atglance_3.1.0_arm64.deb` | `ba5837d2968d75a45c9d256eebf9f55a48e973f5b9c0c4038889620d9038a988` |
+| `linux/atglance_3.1.0_armhf.deb` | `463c74f0386780afb700f719c33bf4acc25e47161176421dde6105f2cefa2d45` |
+| `linux/atglance-3.1.0-1.x86_64.rpm` | `72ab35234619006d237f03fd95afd4da2e1246d36aa0c9ae6567f7b2302b1882` |
+| `linux/atglance-3.1.0-1.aarch64.rpm` | `3e2c6da7db47bb45fcf8251ba4d7471245f93c0f64ff45313f6f8c770e261f5f` |
+| `linux/atglance-3.1.0-1.armv7hl.rpm` | `6c5f0e6345f3cf6cebe888f67ac23299602ba05a28dc5c847359b044b85db09a` |
+| `linux/atglance_3.1.0_linux_amd64.tar.gz` | `afec300a7310fc21188c6844d94d55c7d8a3b61e061cb06e39181f2b2c6db986` |
+| `linux/atglance_3.1.0_linux_arm64.tar.gz` | `53bd506aabefcbdf3e2f297cbf3f82358053ef5da71c0f1548efb03a933a536c` |
+| `linux/atglance_3.1.0_linux_arm.tar.gz` | `c33f00c460276b59b773d6167dcff7487b06e1a77189baee13321c7f379a3228` |
+| `windows/atglance_3.1.0_windows_amd64.zip` | `ffecfeea3970cc06571e875b29a44f9e4a77685f4a87cab1de557eba120633a5` |
+| `windows/atglance_3.1.0_windows_arm64.zip` | `dc2c19680ff6d00b1c98330a6d3e898be61c9f6a6dd18a43e2eeea3ada30581e` |
+| `mac/atglance_3.1.0_darwin_amd64.tar.gz` | `7ce0dbd36ec2e3dcd6e5ba9225e4c584a056bd6fdb7bc4edb5050c47a78558be` |
+| `mac/atglance_3.1.0_darwin_arm64.tar.gz` | `0c69072be53ac10af021fdd3cad462a231e4bff82b00a7143f2fadcaead64782` |
 
 ## Register this host
 

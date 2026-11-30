@@ -17,7 +17,6 @@ sudo tar -czf /var/backups/atglance-before-3.1.tar.gz /etc/atglance /var/lib/atg
 | 3.0.x with the agent | Install the 3.1.0 package, then `sudo atglance agent restart` | The agent supports the console's monitoring controls (turn monitoring off per server, ignore single services, **Restart monitoring**) and `atglance agent monitoring restart`. `agent status` lists each collector. |
 | 2.0.x, 2.1.x or 2.2.x | Install the 3.1.0 package | Everything works as before. The `agent` commands are new: install the agent when your console runs Management Console 3.0 ([AGENT.md](AGENT.md)). Scripts that read the 2.1 `TYPE` column should use `-o json` (field `category`) or `--type`. |
 | 1.x (Python) | Install the 3.1.0 package, then run one console command with sudo | The first console command imports the 1.x settings and keeps the system id and key. The 1.x files stay in place. |
-| ARMv6 (Pi 1, Zero, Zero W) | Stay on 2.2.0 | The 32-bit ARM builds of 3.1.0 need ARMv7. |
 
 ```bash
 # Debian, Ubuntu, Raspberry Pi OS (pick your architecture)
