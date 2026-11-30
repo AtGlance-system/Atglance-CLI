@@ -49,10 +49,23 @@ sudo atglance -v whoami        # one debug line per request (no keys, tokens or 
 | `PORTS` shows `-` | Run with sudo to see the ports of services owned by other users. |
 | Log counts look low | The user reads only part of the journal. Run with sudo. |
 
+## Windows and macOS
+
+| Message or symptom | Cause and fix |
+|---|---|
+| `Run this from an elevated PowerShell (Run as administrator).` | `install.ps1` and `uninstall.ps1` need an elevated prompt. So do the console and agent commands. |
+| `... cannot be loaded because running scripts is disabled on this system` | The execution policy blocks `install.ps1`. Run `Set-ExecutionPolicy -Scope Process Bypass` in the same window, then `.\install.ps1`. |
+| `atglance` is not recognised after install | The system PATH changed: open a new terminal. |
+| `schedule status` shows `not run yet` (Windows) | The task has not run since `schedule enable`. Wait for its time, or start it in Task Scheduler (`\AtGlance\`). |
+| `config backup --all` on Windows was slow | 3.1.0 waits and tries again when the console limits the upload rate (HTTP 429), instead of failing. |
+| `uninstall.ps1 -Purge` and the Management Console on the same Windows host | From 3.1.0, `-Purge` deletes only `config.json`, `state\` and `logs\` in `C:\ProgramData\AtGlance`; the console's `docker-compose.yml`, `.env` and backups there are kept. |
+| macOS: "cannot be opened because the developer cannot be verified" | The 3.1.0 macOS binary is unsigned. `sudo xattr -d com.apple.quarantine /usr/local/bin/atglance` |
+| macOS: `status`, `service`, `watch` or `export` fail | The health and backup commands need systemd. On macOS use the console and agent commands. |
+
 ## Scheduled runs
 
 ```bash
-sudo atglance schedule status       # times and the last 5 log lines
+sudo atglance schedule status       # times and the last 5 scheduled-run log lines
 journalctl -t atglance -n 50        # every scheduled run's output
 sudo atglance check --scheduled     # run the daily key check by hand
 sudo atglance sync --scheduled      # run the nightly sync by hand
@@ -60,6 +73,11 @@ sudo atglance sync --scheduled      # run the nightly sync by hand
 
 A rejected service account key is named by its last four characters (`service account key atgsa-****abcd`).
 Replace it with `sudo atglance system service-account set`.
+
+A service account key that is valid but refused for this server usually means the server is in no workspace or in
+a workspace the service account does not have. `sudo atglance system status` shows the workspace. Management
+Console 3.0.0 moves a server without a workspace to the service account's only workspace by itself; otherwise
+move the server in the console, then run `sudo atglance system service-account set` again.
 
 ## Agent
 

@@ -1,0 +1,255 @@
+# atglance 3.1.0
+
+Packages of the atglance CLI **3.1.0** (2026-11-30) for Linux, Windows and macOS. 3.1.0 is the first 3.x release
+in this repository, so it also contains everything from 3.0.0: the **agent** for the console's Agent Monitoring
+(one outbound WebSocket (WSS) connection to the console, no open ports), Windows and macOS builds, and
+monitoring controls. What changed: [CHANGELOG](../../CHANGELOG.md#310-2026-11-30).
+
+```text
+packages/3.1.0/
+  SHA256SUMS          all 13 files (paths linux/..., windows/..., mac/...)
+  linux/              .deb, .rpm, .tar.gz  + SHA256SUMS
+  windows/            .zip                 + SHA256SUMS
+  mac/                .tar.gz              + SHA256SUMS
+```
+
+## Files
+
+### Linux ([linux/](linux))
+
+| File | What it is | CPU | SHA-256 |
+|---|---|---|---|
+| [`atglance_3.1.0_amd64.deb`](linux/atglance_3.1.0_amd64.deb) | Debian package: Debian, Ubuntu, Linux Mint, Pop!_OS | x86_64 | `6a445f20691340d9d6f0a2d82c339b7dd23efefa27c471b84ba7accce1f6841b` |
+| [`atglance_3.1.0_arm64.deb`](linux/atglance_3.1.0_arm64.deb) | Debian package: Debian, Ubuntu, Raspberry Pi OS 64-bit | aarch64 | `ba5837d2968d75a45c9d256eebf9f55a48e973f5b9c0c4038889620d9038a988` |
+| [`atglance_3.1.0_armhf.deb`](linux/atglance_3.1.0_armhf.deb) | Debian package: Raspberry Pi OS 32-bit, Debian/Ubuntu armhf | armv6l, armv7l | `463c74f0386780afb700f719c33bf4acc25e47161176421dde6105f2cefa2d45` |
+| [`atglance-3.1.0-1.x86_64.rpm`](linux/atglance-3.1.0-1.x86_64.rpm) | RPM package: RHEL, Rocky, AlmaLinux, CentOS Stream, Fedora, Amazon Linux 2023, openSUSE | x86_64 | `72ab35234619006d237f03fd95afd4da2e1246d36aa0c9ae6567f7b2302b1882` |
+| [`atglance-3.1.0-1.aarch64.rpm`](linux/atglance-3.1.0-1.aarch64.rpm) | RPM package, 64-bit ARM | aarch64 | `3e2c6da7db47bb45fcf8251ba4d7471245f93c0f64ff45313f6f8c770e261f5f` |
+| [`atglance-3.1.0-1.armv7hl.rpm`](linux/atglance-3.1.0-1.armv7hl.rpm) | RPM package, 32-bit ARM (new in 3.1.0) | armv7l | `6c5f0e6345f3cf6cebe888f67ac23299602ba05a28dc5c847359b044b85db09a` |
+| [`atglance_3.1.0_linux_amd64.tar.gz`](linux/atglance_3.1.0_linux_amd64.tar.gz) | Binary archive for any other Linux with systemd | x86_64 | `afec300a7310fc21188c6844d94d55c7d8a3b61e061cb06e39181f2b2c6db986` |
+| [`atglance_3.1.0_linux_arm64.tar.gz`](linux/atglance_3.1.0_linux_arm64.tar.gz) | Binary archive, 64-bit ARM | aarch64 | `53bd506aabefcbdf3e2f297cbf3f82358053ef5da71c0f1548efb03a933a536c` |
+| [`atglance_3.1.0_linux_arm.tar.gz`](linux/atglance_3.1.0_linux_arm.tar.gz) | Binary archive, 32-bit ARM (was `_linux_armhf` up to 2.2.0) | armv6l, armv7l | `c33f00c460276b59b773d6167dcff7487b06e1a77189baee13321c7f379a3228` |
+
+The `.deb` and `.rpm` install `/usr/bin/atglance`, the man page (`man atglance`), bash completion and the
+licence. They add no service and no cron job: the agent service is added only by `atglance agent install`, the
+daily schedule only by `atglance schedule enable`.
+
+The `.tar.gz` holds one folder (`atglance_3.1.0_linux_<arch>/`) with `atglance`, `atglance.1` (man page),
+`atglance.bash` (completion), `LICENSE` and `README.md`.
+
+> **32-bit ARM:** the `armhf`, `armv7hl` and `linux_arm` builds run on ARMv6 and ARMv7 (`uname -m` shows
+> `armv6l` or `armv7l`): Raspberry Pi 1, Zero and Zero W, and Pi 2, 3, 4, 5 and Zero 2 W on a 32-bit OS.
+
+### Windows ([windows/](windows))
+
+| File | What it is | CPU | SHA-256 |
+|---|---|---|---|
+| [`atglance_3.1.0_windows_amd64.zip`](windows/atglance_3.1.0_windows_amd64.zip) | ZIP for 64-bit Windows | x64 (amd64) | `ffecfeea3970cc06571e875b29a44f9e4a77685f4a87cab1de557eba120633a5` |
+| [`atglance_3.1.0_windows_arm64.zip`](windows/atglance_3.1.0_windows_arm64.zip) | ZIP for Windows on ARM | arm64 | `dc2c19680ff6d00b1c98330a6d3e898be61c9f6a6dd18a43e2eeea3ada30581e` |
+
+Each ZIP holds:
+
+| File | Purpose |
+|---|---|
+| `atglance.exe` | The CLI and agent |
+| `install.ps1` | Installs `atglance.exe` to `C:\Program Files\AtGlance` and adds it to the system PATH. `-Agent` also installs and starts the agent service; `-Completion` adds tab completion to your PowerShell profile |
+| `uninstall.ps1` | Removes the agent service, the program and its PATH entry. `-Purge` also deletes the atglance settings and state |
+| `atglance.ps1` | PowerShell tab completion |
+| `LICENSE`, `README.md` | Licence and the CLI's readme |
+
+The Windows binaries are not code-signed: Windows SmartScreen or your security policy may ask before running
+them. Check the SHA-256 first (below).
+
+### macOS ([mac/](mac))
+
+| File | What it is | CPU | SHA-256 |
+|---|---|---|---|
+| [`atglance_3.1.0_darwin_amd64.tar.gz`](mac/atglance_3.1.0_darwin_amd64.tar.gz) | Binary archive for Intel Macs | x86_64 | `7ce0dbd36ec2e3dcd6e5ba9225e4c584a056bd6fdb7bc4edb5050c47a78558be` |
+| [`atglance_3.1.0_darwin_arm64.tar.gz`](mac/atglance_3.1.0_darwin_arm64.tar.gz) | Binary archive for Apple silicon (M1 and later) | arm64 | `0c69072be53ac10af021fdd3cad462a231e4bff82b00a7143f2fadcaead64782` |
+
+The archive holds one folder (`atglance_3.1.0_darwin_<arch>/`) with `atglance`, `atglance.1`, `atglance.bash`,
+`LICENSE` and `README.md`. The macOS binaries are **not signed and not notarized**: Gatekeeper may block them
+(see the install steps).
+
+## Which file?
+
+| System | Find the CPU with | Output | File |
+|---|---|---|---|
+| Debian, Ubuntu, Mint, Pop!_OS, WSL Ubuntu | `dpkg --print-architecture` | `amd64` | `linux/atglance_3.1.0_amd64.deb` |
+| | | `arm64` | `linux/atglance_3.1.0_arm64.deb` |
+| Raspberry Pi OS 32-bit (all models, incl. Pi 1 and Zero) | | `armhf` | `linux/atglance_3.1.0_armhf.deb` |
+| RHEL 8/9, Rocky, AlmaLinux, CentOS Stream, Fedora, Amazon Linux 2023, openSUSE | `uname -m` | `x86_64` | `linux/atglance-3.1.0-1.x86_64.rpm` |
+| | | `aarch64` | `linux/atglance-3.1.0-1.aarch64.rpm` |
+| | | `armv7l` | `linux/atglance-3.1.0-1.armv7hl.rpm` |
+| Any other Linux with systemd (Arch, Gentoo, NixOS, custom images) | `uname -m` | `x86_64` | `linux/atglance_3.1.0_linux_amd64.tar.gz` |
+| | | `aarch64` | `linux/atglance_3.1.0_linux_arm64.tar.gz` |
+| | | `armv7l`, `armv6l` | `linux/atglance_3.1.0_linux_arm.tar.gz` |
+| Windows Server 2019 or later, Windows 10/11 | `$env:PROCESSOR_ARCHITECTURE` | `AMD64` | `windows/atglance_3.1.0_windows_amd64.zip` |
+| | | `ARM64` | `windows/atglance_3.1.0_windows_arm64.zip` |
+| macOS 13 or later | `uname -m` | `x86_64` | `mac/atglance_3.1.0_darwin_amd64.tar.gz` |
+| | | `arm64` | `mac/atglance_3.1.0_darwin_arm64.tar.gz` |
+
+Download address of every file:
+
+```text
+https://raw.githubusercontent.com/AtGlance-system/Atglance-CLI/main/packages/3.1.0/<linux|windows|mac>/<file>
+```
+
+## Check the download
+
+Every folder has a `SHA256SUMS` file for its own files; `packages/3.1.0/SHA256SUMS` lists all 13 with their
+folder. Compare before you install.
+
+**Linux:**
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/AtGlance-system/Atglance-CLI/main/packages/3.1.0/linux/SHA256SUMS
+sha256sum -c SHA256SUMS --ignore-missing      # prints "<file>: OK" for each file you downloaded
+```
+
+**macOS:**
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/AtGlance-system/Atglance-CLI/main/packages/3.1.0/mac/SHA256SUMS
+grep darwin_arm64 SHA256SUMS | shasum -a 256 -c   # prints "<file>: OK" (darwin_amd64 on an Intel Mac)
+```
+
+**Windows (PowerShell):**
+
+```powershell
+$f = 'atglance_3.1.0_windows_amd64.zip'
+$expected = (Invoke-WebRequest -UseBasicParsing https://raw.githubusercontent.com/AtGlance-system/Atglance-CLI/main/packages/3.1.0/windows/SHA256SUMS).Content -split "`n" |
+  Where-Object { $_ -match [regex]::Escape($f) } | ForEach-Object { ($_ -split '\s+')[0] }
+(Get-FileHash $f -Algorithm SHA256).Hash.ToLower() -eq $expected   # True = the file is intact
+```
+
+Or compare `(Get-FileHash .\atglance_3.1.0_windows_amd64.zip -Algorithm SHA256).Hash` with the table above
+(PowerShell prints it in upper case).
+
+## Install or upgrade
+
+The same commands install a new host and upgrade 1.x, 2.x or 3.0. Settings, login, system id and key, service
+account key, offline queue and schedule are kept, so the host does not register again.
+
+### Linux
+
+```bash
+# Debian, Ubuntu, Raspberry Pi OS (replace amd64 with arm64 or armhf)
+curl -fsSLO https://raw.githubusercontent.com/AtGlance-system/Atglance-CLI/main/packages/3.1.0/linux/atglance_3.1.0_amd64.deb
+sudo apt install -y ./atglance_3.1.0_amd64.deb
+
+# RHEL, Rocky, AlmaLinux, Fedora, Amazon Linux, openSUSE (replace x86_64 with aarch64 or armv7hl)
+curl -fsSLO https://raw.githubusercontent.com/AtGlance-system/Atglance-CLI/main/packages/3.1.0/linux/atglance-3.1.0-1.x86_64.rpm
+sudo rpm -Uvh atglance-3.1.0-1.x86_64.rpm          # or: sudo dnf install -y ./atglance-3.1.0-1.x86_64.rpm
+
+# Any other Linux with systemd (replace amd64 with arm64 or arm)
+curl -fsSLO https://raw.githubusercontent.com/AtGlance-system/Atglance-CLI/main/packages/3.1.0/linux/atglance_3.1.0_linux_amd64.tar.gz
+tar -xzf atglance_3.1.0_linux_amd64.tar.gz
+sudo install -m 0755 atglance_3.1.0_linux_amd64/atglance /usr/local/bin/atglance
+
+atglance version                  # 3.1.0
+sudo atglance agent restart       # only if the agent was already installed (upgrade from 3.0)
+```
+
+### Windows
+
+In an **elevated** PowerShell (Run as administrator):
+
+```powershell
+Invoke-WebRequest -UseBasicParsing -OutFile atglance_3.1.0_windows_amd64.zip `
+  https://raw.githubusercontent.com/AtGlance-system/Atglance-CLI/main/packages/3.1.0/windows/atglance_3.1.0_windows_amd64.zip
+Expand-Archive .\atglance_3.1.0_windows_amd64.zip -DestinationPath .\atglance-3.1.0
+cd .\atglance-3.1.0
+.\install.ps1                     # or: .\install.ps1 -Agent   (also installs and starts the agent service)
+```
+
+Open a new terminal so the PATH change applies, then `atglance version`. If the agent service runs, `install.ps1`
+stops it while it replaces the file and starts it again. If PowerShell refuses the script because of the execution
+policy, run `Set-ExecutionPolicy -Scope Process Bypass` in that window first. `-Agent` needs a registered host
+(`atglance login` and `atglance system register` first).
+
+### macOS
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/AtGlance-system/Atglance-CLI/main/packages/3.1.0/mac/atglance_3.1.0_darwin_arm64.tar.gz
+tar -xzf atglance_3.1.0_darwin_arm64.tar.gz
+xattr -d com.apple.quarantine atglance_3.1.0_darwin_arm64/atglance 2>/dev/null   # unsigned binary: let Gatekeeper run it
+sudo install -m 0755 atglance_3.1.0_darwin_arm64/atglance /usr/local/bin/atglance
+atglance version
+```
+
+Use `darwin_amd64` on an Intel Mac. If macOS still says the binary "cannot be opened", run
+`sudo xattr -d com.apple.quarantine /usr/local/bin/atglance`.
+
+## Connect to the console and start the agent
+
+```bash
+sudo atglance login --server http://<console>:8002      # or https://console.example.com; personal API key (atgla-)
+sudo atglance system register
+sudo atglance agent install && sudo atglance agent start
+sudo atglance agent status
+```
+
+On Windows run the same commands without `sudo` in an elevated PowerShell. Full guide:
+[docs/AGENT.md](../../docs/AGENT.md).
+
+## Uninstall
+
+```bash
+# Debian, Ubuntu
+sudo atglance agent uninstall           # if the agent is installed (--purge: also its token and buffer)
+sudo apt remove atglance                # purge also removes /etc/cron.d/atglance
+
+# RHEL, Fedora, openSUSE
+sudo atglance agent uninstall
+sudo rpm -e atglance                    # or: sudo dnf remove atglance
+
+# .tar.gz (Linux) and macOS
+sudo atglance agent uninstall
+sudo atglance schedule disable          # Linux only
+sudo rm /usr/local/bin/atglance
+```
+
+Settings stay in `/etc/atglance` and `/var/lib/atglance`; delete them only if the host should lose its login and
+system identity.
+
+**Windows** (elevated PowerShell, in the unpacked folder or in `C:\Program Files\AtGlance`):
+
+```powershell
+.\uninstall.ps1             # removes the agent service, the scheduled tasks, the program and its PATH entry
+.\uninstall.ps1 -Purge      # also deletes atglance's config.json, state\ and logs\ in C:\ProgramData\AtGlance
+```
+
+`-Purge` deletes only those three atglance items. Other files in `C:\ProgramData\AtGlance` (the Management
+Console's default install folder on Windows: `docker-compose.yml`, `.env`, backups) are kept.
+
+The console keeps the system in every case. To retire it there too, run `atglance system deregister` before you
+uninstall.
+
+## Requirements
+
+| | Linux | Windows | macOS |
+|---|---|---|---|
+| System | systemd 230 or newer (kernel 3.2+); agent tested on Ubuntu 22.04+, Debian 12, RHEL/Rocky/Alma 9 | Windows Server 2019 or later, Windows 10/11 | macOS 13 or later |
+| CPU | x86_64, aarch64, armv7l, armv6l | amd64, arm64 | Intel, Apple silicon |
+| Rights | sudo for console and agent commands; `status`, `service`, `export`, `watch` without | elevated PowerShell for console and agent commands | sudo for console and agent commands |
+| Health commands | systemd services | Service Control Manager services | not available (use the agent) |
+| Config backups | unit files | service configuration (`.winsvc.conf`) | not available |
+| Daily schedule | cron | Task Scheduler (`\AtGlance\`) | not supported |
+| Agent service | `atglance-agent.service` | `AtGlanceAgent` | `com.atglance.agent` (launchd) |
+
+No Python and no other packages. The agent opens no port: it connects out to the console.
+
+## Console compatibility
+
+| Feature | Console |
+|---|---|
+| Health commands (`status`, `service`, `watch`, `export`) | none needed |
+| `login`, `system register` and the other system commands | any console; API v1 from console 2.0 |
+| Config backups, `sync`, security log | console 2.0 or later (API v1) |
+| Service accounts, key checks, daily schedule | console 2.1.2 or later |
+| **Agent** (Agent Monitoring) | **Management Console 3.0.0** (images `atglance/ce-atglance-*:3.0.0`) with the Agent Monitoring overlay and a licence that includes Agent Monitoring |
+
+Login, registration, config backup and restore and sync use the same API as 2.2, so 3.1.0 works with your
+current console for everything except the agent. A 2.x settings file works unchanged.
+
+Upgrade and downgrade: [docs/UPGRADE-AND-DOWNGRADE.md](../../docs/UPGRADE-AND-DOWNGRADE.md).

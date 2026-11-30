@@ -1,9 +1,15 @@
 # CLI commands
 
-Every `atglance` command, what it is for and its options. Commands marked **sudo** need root. Each command
-accepts `-h` for its own options (`atglance status -h`); `man atglance` has the full manual.
+Every `atglance` command of version **3.1.0**, what it is for and its options. Commands marked **sudo** need
+root; on Windows they need an elevated PowerShell instead (no `sudo`). Each command accepts `-h` for its own
+options (`atglance status -h`); `man atglance` has the full manual.
 
 Step-by-step recipes: [CLI workflows](WORKFLOWS.md). Agent commands: [CLI agent](AGENT.md).
+
+**Windows and macOS (3.0 and later).** On Windows the health commands read the Service Control Manager, config
+backups hold each service's configuration (`<service>.winsvc.conf`) instead of a unit file, and the daily
+schedule uses Task Scheduler instead of cron. On macOS use the console and agent commands; the health and backup
+commands need systemd or the Windows Service Control Manager.
 
 ## Quick reference
 
@@ -15,14 +21,15 @@ Step-by-step recipes: [CLI workflows](WORKFLOWS.md). Agent commands: [CLI agent]
 | `atglance service <name>` | One service in detail, with a 24-hour log summary | No (sudo shows all logs) |
 | `atglance export [--logs]` | Every loaded service as JSON (`--logs`: plus a log summary, slower) | No |
 | `atglance watch` | Live status view, refreshed every 5 seconds | No |
-| `atglance version [--json]` | The installed version (`--json`: one line for the console, never a key) | No |
+| `atglance version [--full\|--json]` | The installed version (`--full`: also protocol and OS/arch; `--json`: one line for the console, never a key) | No |
 | `atglance help` | Usage and exit codes | No |
+| `atglance completion powershell\|bash` | Print the tab-completion script | No |
 | `atglance login [--server URL]` | Connect this host to a console | Yes |
 | `atglance logout` | Forget the saved API key | Yes |
 | `atglance whoami` | The console user of the saved key | Yes |
 | `atglance check` (alias `doctor`) | Check connection, key, registration, systemd, journal, key expiry and schedule | Yes |
 | `atglance check --scheduled` | Check the stored keys only and send expiry notices (what cron runs) | Yes |
-| `atglance schedule enable` / `disable` / `status` | Daily check and sync from cron | Yes |
+| `atglance schedule enable` / `disable` / `status` | Daily check and sync from cron (Windows: Task Scheduler) | Yes |
 | `atglance system register` | Register this host (`--service-account` also stores the scheduled-run key) | Yes |
 | `atglance system status` | This host's system as the console sees it | Yes |
 | `atglance system deregister` / `reactivate` | Set the system inactive / active (your password or PIN) | Yes |
@@ -37,7 +44,14 @@ Step-by-step recipes: [CLI workflows](WORKFLOWS.md). Agent commands: [CLI agent]
 | `atglance config restore <svc> <id>` | Put a version back, restart, roll back on failure | Yes |
 | `atglance sync [--scheduled]` | Upload queued backups, then every changed unit file | Yes |
 | `atglance security events` / `lockouts` | The organisation's security log (admins) | Yes |
-| `atglance agent ...` | The agent for Agent Monitoring (CLI 3.0): see [CLI agent](AGENT.md) | Mostly |
+| `atglance agent install` / `uninstall [--purge]` | Add or remove the agent service (host must be registered) | Yes |
+| `atglance agent start` / `stop` / `restart` | Control the agent service | Yes |
+| `atglance agent status [-o json]` | Service and connection state (sudo: console view, collectors, monitoring off) | No |
+| `atglance agent logs [-n 50] [-f]` | Print or follow the agent log | No |
+| `atglance agent monitoring restart [--collector NAME \| --services system\|application\|all]` | Restart the collectors, not the agent | Yes |
+| `atglance agent run` | Run the agent in the foreground | Yes |
+
+The agent commands, the console setup and every OS: [CLI agent](AGENT.md).
 
 ## Health commands
 
@@ -145,9 +159,20 @@ second, default `5s`). It runs at nice 10. On a terminal it clears the screen; t
 
 ### `atglance version` and `atglance help`
 
-`version` prints the version, for example `2.2.0`. `version --json` prints one JSON line (version, os, arch,
-server, system_id, registered, service_account; never a key) and works without root. `help`, `-h` and `--help`
-print the usage and exit codes.
+`version` prints the version. On a terminal, or with `--full`, it adds the agent protocol and the platform:
+
+```text
+3.1.0
+protocol: aacp/1
+platform: linux/amd64
+```
+
+Piped to another command it prints only the version (`3.1.0`), so scripts that compare it keep working.
+`version --json` prints one JSON line (version, os, arch, server, system_id, registered, service_account; never
+a key) and works without root. `help`, `-h` and `--help` print the usage and exit codes.
+
+`atglance completion bash` and `atglance completion powershell` print the tab-completion script. The Linux
+packages install the bash completion; on Windows `install.ps1 -Completion` loads the PowerShell one.
 
 ## Console connection (sudo)
 
@@ -205,7 +230,13 @@ the system log with tag `atglance`. Nothing runs after the package is removed.
 - `enable` needs a service account key and cron. Prints `enabled: check daily at 06:MM, sync daily at HH:MM`.
   Running it again keeps the times.
 - `disable` removes the file: `disabled`, or `not enabled`.
-- `status` prints the times and the last 5 log lines (`journalctl -t atglance`, else `/var/log/syslog`).
+- `status` prints the times and, under `recent runs`, the last 5 log lines of the scheduled check and sync (`journalctl -t atglance`,
+  else `/var/log/syslog`). From 3.1.0 the agent service's log lines are no longer listed there.
+
+**On Windows** the schedule is two Task Scheduler tasks, `\AtGlance\check` and `\AtGlance\sync`, run as SYSTEM.
+`enable` prints `enabled: check daily at 06:MM, sync daily at HH:MM (Task Scheduler, \AtGlance\)`. The runs'
+output goes to `C:\ProgramData\AtGlance\logs\scheduled.log`; `status` shows each task's last run and result, or
+`not run yet` for a task that has never run.
 
 ## System registration (sudo)
 

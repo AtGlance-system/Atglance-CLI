@@ -2,3 +2,4 @@
 *.deb binary
 *.rpm binary
 *.tar.gz binary
+*.zip binary

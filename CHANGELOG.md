@@ -1,5 +1,106 @@
 # Changelog
 
+## 3.1.0 (2026-11-30)
+
+The first 3.x release in this repository. It includes everything from 3.0.0 (below): the **agent** for the
+console's Agent Monitoring and builds for **Windows** and **macOS**. The agent works with **Management Console
+3.0.0** (images `atglance/ce-atglance-*:3.0.0`). Everything else works with your current console as in 2.2.
+Packages: [packages/3.1.0](packages/3.1.0) ([linux](packages/3.1.0/linux), [windows](packages/3.1.0/windows),
+[mac](packages/3.1.0/mac)).
+
+**New**
+
+- **Monitoring controls from the console.** The console can turn monitoring off for one server. The agent stays
+  connected, sends nothing and its collectors idle. This stays off across reconnects until the console turns it
+  on again. `atglance agent status` then shows `Monitoring: off for this server`.
+- **Per-service ignore list** (`collectors.services.ignore` in the agent settings, filled by the console's
+  per-service Monitor switch): these services are never reported, even when watched or in a reported category.
+- **Supervised collectors.** Each collector (`system`, `disk`, `network`, `services`, `apps`) can be restarted on
+  its own. A watchdog restarts a collector that has not finished a run for 3 intervals (at least 90 s) and tells
+  the console (`collector.restarted` event).
+- **`sudo atglance agent monitoring restart [--collector NAME | --services system|application|all]`** restarts
+  the collectors without restarting the agent. The console can do the same (**Restart monitoring**).
+- `atglance agent status` shows each collector's state, last run, restarts and last error.
+- New packages: `.rpm` for 32-bit ARM (`armv7hl`), and one subfolder per operating system with its own
+  `SHA256SUMS`.
+
+**Fixed**
+
+- A host that registered again (new system id) no longer sends messages buffered under its old id. The console
+  closed every session of such a host ("agent_id does not match the token").
+- `config backup --all` on a host with many services (Windows) waits and tries again when the console limits the
+  upload rate (HTTP 429, Retry-After), instead of failing.
+- A collector that hangs no longer stays "running" forever.
+- Collectors no longer run (and use CPU) while the console has monitoring turned off.
+- Windows: `uninstall.ps1 -Purge` deletes only the atglance files in `C:\ProgramData\AtGlance` (`config.json`,
+  `state\`, `logs\`). It deleted the whole folder, which is also the Management Console's default install folder
+  on Windows (`docker-compose.yml`, `.env`, database backups).
+- Windows: every hint names the elevated prompt; some still said `sudo atglance ...` (login, `agent install`,
+  `agent monitoring restart`, queue notes).
+- Windows: `schedule status` says "not run yet" for a task that has never run, instead of a placeholder date
+  (1999) and result 267011.
+- `schedule status` lists only the scheduled check and sync runs under "recent runs". The agent service's log
+  lines were listed too.
+
+**Upgrade**
+
+- Install the 3.1.0 package over 1.x, 2.x or 3.0 as usual. Login, system id and key, service account key, queue
+  and schedule are kept; a 2.x settings file works unchanged.
+- If the agent runs: `sudo atglance agent restart` after the upgrade (the Windows `install.ps1` does this itself).
+- **32-bit ARM runs on ARMv6 and ARMv7**, as in 2.x: the `armhf`, `armv7hl` and `linux_arm` builds also run on
+  Raspberry Pi 1, Zero and Zero W.
+- The 32-bit ARM archive is now `atglance_3.1.0_linux_arm.tar.gz` (was `_linux_armhf.tar.gz`). The `.tar.gz`
+  holds the man page as `atglance.1` (not gzipped) and the licence as `LICENSE`.
+- The macOS binaries are not signed or notarized: see [packages/3.1.0](packages/3.1.0/README.md#macos).
+
+Details: [docs/UPGRADE-AND-DOWNGRADE.md](docs/UPGRADE-AND-DOWNGRADE.md#upgrade-to-310).
+
+## 3.0.0 (not published separately)
+
+3.0.0 was not released as its own packages; all of it is in 3.1.0.
+
+**New**
+
+- **Agent mode.** `atglance agent install|uninstall|start|stop|restart|status|run|logs [-f]` runs atglance as a
+  background service with **one outbound WebSocket (WSS) connection** to the console. It opens no port, so the
+  server needs no inbound firewall rule. Guide: [docs/AGENT.md](docs/AGENT.md).
+- **Protocol AACP v1:** hello and welcome, a heartbeat every 60 s, acknowledgements for messages that change
+  state, settings pushed by the console (`config.update`), and revocation. A revoked agent tries its token again
+  every 15 minutes, so a refusal sent by mistake does not stop it for good.
+- **Service managers:** systemd unit `atglance-agent.service` (`Restart=always`), Windows service
+  `AtGlanceAgent` (Automatic, Delayed Start, restarts on failure), launchd daemon `com.atglance.agent`
+  (`KeepAlive`, `RunAtLoad`).
+- **Connection:** an agent token from the console, readable only by root or SYSTEM; proxy through `proxy_url` or
+  `HTTPS_PROXY`; a custom CA file; reconnects with backoff (1 to 60 s) and after 90 s of silence; incoming
+  messages over 1 MiB or with the wrong format are dropped; clean shutdown.
+- **Disk buffer** while disconnected: sent oldest first, deleted only after the console confirms, so each event
+  arrives once and in order. When full, the oldest metrics go first; command results are never dropped.
+- **Collectors:** system (CPU, load, memory, swap, processes, uptime), disk (per mount), network (per interface),
+  watched services, and app checks set in the console (`http`, `tcp`, `tls_cert`, `process`). A failed collector
+  is reported in the heartbeat and tried again.
+- **Remote commands**, off by default (`remote_commands_enabled`): an allowlist only (`service.status`, `start`,
+  `stop`, `restart`, `system.disk_usage`, `system.top_processes`, `agent.collect_diagnostics`, `agent.update`
+  with a SHA-256 check, `agent.restart`), never through a shell; expired or repeated commands are refused.
+- **Logging:** a JSON log rotated at 10 MB x 5 files in the system's log folder; tokens are never logged.
+- **Windows:** `status`, `service`, `watch` and `export` read the Service Control Manager; `config backup`,
+  `list`, `pull`, `diff`, `restore` and `sync` work on each service's configuration (`<service>.winsvc.conf`);
+  `schedule enable` uses Task Scheduler with the service account key; settings and state in
+  `C:\ProgramData\AtGlance`, readable only by SYSTEM and Administrators; "root" means an elevated prompt. A ZIP
+  with `install.ps1` and `uninstall.ps1`.
+- **macOS:** the agent as a launchd daemon, and the console commands (`login`, `system ...`).
+- `atglance completion powershell|bash` prints the tab-completion script.
+
+**Changed**
+
+- `atglance version` on a terminal, or with `--full`, also prints the protocol (`aacp/1`) and the OS and CPU.
+  Piped output is still only the version, so scripts that compare it keep working.
+- The settings file may have an `agent` section. 2.x files without it load unchanged, and `login` keeps the
+  section when it rewrites the file.
+
+**Not changed**
+
+- Login, registration, config backup and restore, sync and every other HTTPS call are the same as in 2.2.
+
 ## 2.2.0 (2026-11-10)
 
 **New: application and system services.** `status` and `watch` show your applications and the system's own
