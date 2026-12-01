@@ -8,6 +8,16 @@ console's Agent Monitoring and builds for **Windows** and **macOS**. The agent w
 Packages: [packages/3.1.0](packages/3.1.0) ([linux](packages/3.1.0/linux), [windows](packages/3.1.0/windows),
 [mac](packages/3.1.0/mac)).
 
+**Security rebuild (2026-12-01)**
+
+The 3.1.0 packages were rebuilt on 2026-12-01 with the same version number. They are now built with Go 1.26.11
+(Go 1.23 is end of life and no longer gets security fixes), with `golang.org/x/sys` 0.50 and `golang.org/x/term`
+0.48; `govulncheck` reports no known vulnerabilities. Nothing else changed for users: same commands, settings and
+behaviour. All 13 files and every `SHA256SUMS` were replaced, so the SHA-256 values differ from the first 3.1.0
+build of 2026-11-30. Check a download against the current
+[SHA256SUMS](packages/3.1.0/SHA256SUMS); if you installed the first build, install the package again to get the
+rebuilt binary (`sudo atglance agent restart` afterwards if the agent runs).
+
 **New**
 
 - **Monitoring controls from the console.** The console can turn monitoring off for one server. The agent stays
