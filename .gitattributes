@@ -3,3 +3,6 @@
 *.rpm binary
 *.tar.gz binary
 *.zip binary
+*.exe binary
+packages/**/atglance_*_linux_* binary
+packages/**/atglance_*_darwin_* binary

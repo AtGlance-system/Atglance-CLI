@@ -77,6 +77,22 @@ The archive holds one folder (`atglance_3.1.0_darwin_<arch>/`) with `atglance`, 
 `LICENSE` and `README.md`. The macOS binaries are **not signed and not notarized**: Gatekeeper may block them
 (see the install steps).
 
+### Plain binaries (agent update from the console)
+
+The bare `atglance` executable of each package, byte for byte the same file as in the `.tar.gz` and `.zip` above.
+The console's **Servers › Update agent** downloads these (it replaces the running binary and restarts the agent);
+to install a server, use a package above instead. They are listed in the per-OS `SHA256SUMS`.
+
+| File | Folder | SHA-256 |
+|---|---|---|
+| [`atglance_3.1.0_linux_amd64`](linux/atglance_3.1.0_linux_amd64) | linux | `f2ef9e5bffcb9f2f21cc2d96bcc25fc78162ecd34b68e9d0e43e7b05f4968806` |
+| [`atglance_3.1.0_linux_arm64`](linux/atglance_3.1.0_linux_arm64) | linux | `09f6ca1f4bc81faff07c5b59342df11791cb0e74d1ac8036677106982b768620` |
+| [`atglance_3.1.0_linux_armhf`](linux/atglance_3.1.0_linux_armhf) | linux | `4b8338f53119a9a99e27b1345abf0b26e95283ad187bca780d174f21ac702e39` |
+| [`atglance_3.1.0_windows_amd64.exe`](windows/atglance_3.1.0_windows_amd64.exe) | windows | `be0617e253eb8b32f023a2a4fff781f406031faf6dda265001569c499842b8d9` |
+| [`atglance_3.1.0_windows_arm64.exe`](windows/atglance_3.1.0_windows_arm64.exe) | windows | `efa35620439a0942d87c766209a753c0f883445f3feaf02e10025ec6f0c70e76` |
+| [`atglance_3.1.0_darwin_amd64`](mac/atglance_3.1.0_darwin_amd64) | mac | `21645adf5e30b85b46e49ed1926aae8d2488ad4811551138bf2baee3849c4bca` |
+| [`atglance_3.1.0_darwin_arm64`](mac/atglance_3.1.0_darwin_arm64) | mac | `4e6e62cfb67e6b22966e13ba82c62ee05477ed1c15ec80240a936ce34ce03b9e` |
+
 ## Which file?
 
 | System | Find the CPU with | Output | File |
